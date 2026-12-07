@@ -31,3 +31,26 @@
    - **Supervised Baseline**: identical encoder architecture trained from random initialisation with labels only may lag behind the fine-tuned encoder on this dataset scale (`11,388` TRAIN images at `64x64`) within the fixed step budget.
 2. **Why `mu` is used instead of a sampled `z` for frozen probes:**
    - Using the posterior mean `mu` removes stochastic sampling noise (`eps ~ N(0, I)`) at inference/probing time, giving a deterministic representation of the encoder's map for each image.
+
+
+## Study 3: Milestone 1 — Pretrained Reference (ImageNet ResNet-18)
+
+- **Author:** Fady (Member E — Experiments and Reporting)
+- **Date written (before running pretrained ResNet-18):** 2026-12-08
+
+### Predictions and Reasoning
+1. **Expected TEST performance vs `z128` classifiers (`m1_finetuned_enc_t01` / `m1_supervised_base_t01`):**
+  - Fine-tuning an ImageNet-pretrained `ResNet-18` on the 10-class `TRAIN` split should achieve noticeably higher top-1 accuracy and macro-F1 on `TEST` than training a lightweight custom encoder from scratch or probing/fine-tuning a `64x64` VAE encoder, because `ResNet-18` starts with rich multi-scale visual representations learned on ImageNet.
+2. **Input resolution impact:**
+  - Resizing/upsampling `64x64` inputs to `224x224` with ImageNet normalisation should let `ResNet-18` preserve finer visual details than `64x64` alone, at higher compute cost per epoch.
+
+## Study 4: Milestone 1 — 10% Label Efficiency Study (3 Seeds)
+
+- **Author:** Fady (Member E — Experiments and Reporting)
+- **Date written (before running 10% label-efficiency runs):** 2026-12-08
+
+### Predictions and Reasoning
+1. **Expected ranking at 10% labels (mean ± std across 3 seeds):**
+  - **Fine-tuned encoder (`z128`)** or **MLP/Linear probe** on frozen `z128` latent means should outperform the **supervised baseline** (trained from random initialisation on only 10% of `TRAIN` labels), because unsupervised VAE representation learning helps reduce overfitting when labelled examples per class are scarce.
+2. **Variance across seeds:**
+  - With only 10% of training labels, I expect higher run-to-run standard deviation (`std`) across the 3 seeds compared to full-label training, especially for the supervised baseline trained from scratch.
