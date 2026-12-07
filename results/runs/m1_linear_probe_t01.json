@@ -1,0 +1,30 @@
+{
+  "run_id": "m1_linear_probe_t01",
+  "milestone": "M1",
+  "model_family": "linear_probe",
+  "member": "Roger (Member D)",
+  "commit": "9b2bde0",
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "config": {
+    "input_dim": 128,
+    "num_classes": 10,
+    "batch_size": 128,
+    "max_steps": 1500,
+    "lr": 0.01,
+    "weight_decay": 0.0001,
+    "scheduler": "CosineAnnealingLR",
+    "eval_every_steps": 50,
+    "patience_evals": 10,
+    "early_stopping_metric": "val_macro_f1"
+  },
+  "num_parameters": 1290,
+  "steps_completed": 1150,
+  "best_step": 650,
+  "stopped_early": true,
+  "training_time_sec": 2.534,
+  "peak_gpu_memory_mb": 34.95,
+  "val_top1_accuracy": 0.4696,
+  "val_macro_f1": 0.4616,
+  "checkpoint_path": "/content/drive/MyDrive/CI_Checkpoints_M1/member_d_probes/m1_linear_probe_t01.pt"
+}
