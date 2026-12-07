@@ -1,0 +1,40 @@
+{
+  "run_id": "m1_supervised_base_t01",
+  "milestone": "M1",
+  "model_family": "supervised_baseline",
+  "pretrained_encoder": false,
+  "member": "Roger (Member D)",
+  "commit": "9b2bde0",
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "config": {
+    "input_shape": [
+      3,
+      64,
+      64
+    ],
+    "backbone_latent_dim": 128,
+    "head_input_dim": 4096,
+    "num_classes": 10,
+    "batch_size": 128,
+    "max_steps": 2500,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "augmentation": {
+      "random_horizontal_flip_prob": 0.5
+    },
+    "scheduler": "CosineAnnealingLR",
+    "eval_every_steps": 100,
+    "patience_evals": 8,
+    "early_stopping_metric": "val_macro_f1"
+  },
+  "num_parameters": 731594,
+  "steps_completed": 2500,
+  "best_step": 1800,
+  "stopped_early": false,
+  "training_time_sec": 41.221,
+  "peak_gpu_memory_mb": 131.49,
+  "val_top1_accuracy": 0.6704,
+  "val_macro_f1": 0.6679,
+  "checkpoint_path": "/content/drive/MyDrive/CI_Checkpoints_M1/member_d_img_models/m1_supervised_base_t01.pt"
+}

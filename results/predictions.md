@@ -16,3 +16,18 @@
    - Without KL warm-up (`warmup_off`), applying the full `beta = 1` penalty from epoch 1 lets the optimiser cheaply reduce loss early by driving `mu_k(x) -> 0` before the decoder learns useful filters, resulting in fewer active units than `default`.
 4. **Expected winner under our VAL selection criterion:**
    - Selecting by lowest VAL negative ELBO (`beta = 1`) among non-collapsed models (`>= 16` active units), I expect **`default` (`z=64, beta=1.0, warm-up on`)** (or closely **`z128`**) to win.
+
+
+## Study 2: Milestone 1 — Encoder Probes, Fine-Tuning & Supervised Baseline (4 Models)
+
+- **Author:** Roger (Member D — Classification Lead)
+- **Date written (before running the main classification runs):** 2026-12-07
+
+### Predictions and Reasoning
+1. **Expected ranking on VAL macro-F1 (highest to lowest):**
+   - **Fine-tuned Encoder** (highest): starts from learned convolutional features of the `z=128` VAE encoder and adapts them end-to-end with cross-entropy loss under identical augmentation, step budget, and VAL early stopping.
+   - **MLP Probe**: frozen `mu` (`R^128`) with a single hidden layer and non-linearity can capture non-linear class boundaries in latent space better than a purely linear hyperplane.
+   - **Linear Probe**: frozen `mu` (`R^128`) with a single linear layer tests linear separability of unsupervised VAE features; classes with overlapping visual/latent structure may limit linear accuracy.
+   - **Supervised Baseline**: identical encoder architecture trained from random initialisation with labels only may lag behind the fine-tuned encoder on this dataset scale (`11,388` TRAIN images at `64x64`) within the fixed step budget.
+2. **Why `mu` is used instead of a sampled `z` for frozen probes:**
+   - Using the posterior mean `mu` removes stochastic sampling noise (`eps ~ N(0, I)`) at inference/probing time, giving a deterministic representation of the encoder's map for each image.
