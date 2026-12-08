@@ -1,0 +1,51 @@
+{
+  "run_id": "m1_finetuned_enc_unified",
+  "model_family": "finetuned_encoder",
+  "member": "Roger (Member D)",
+  "milestone": "M1",
+  "protocol": {
+    "seed": 473,
+    "batch_size": 128,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "scheduler": "CosineAnnealingLR",
+    "max_steps": 2500,
+    "eval_every_steps": 100,
+    "patience_evals": 8,
+    "augmentation": "RandomHorizontalFlip(p=0.5)",
+    "selection_metric": "val_macro_f1",
+    "input_resolution": "64x64 RGB in [0, 1]"
+  },
+  "vae_init_verification": {
+    "pretrained_vae_file": "vae_z128_final.pt",
+    "pretrained_vae_sha256": "3c1c652890a9df4735f563e79ff4ac0eb61c99df043d5fd25be6a0e0379e63d3",
+    "starts_from_vae_weights": true,
+    "encoder_frozen": false,
+    "init_weight_diff_l2": 0.0,
+    "post_train_weight_diff_l2": 31.961434
+  },
+  "parameters": {
+    "total_params": 731594,
+    "trainable_params": 731594
+  },
+  "training": {
+    "steps_completed": 2500,
+    "best_step": 2500,
+    "stopped_early": false,
+    "training_time_sec": 33.17,
+    "peak_gpu_mb": 109.8
+  },
+  "val_metrics": {
+    "val_top1_accuracy": 0.6767,
+    "val_macro_f1": 0.6747
+  },
+  "inference_time": {
+    "device": "Tesla T4",
+    "end_to_end_ms_per_500_imgs_bs128": 8.8,
+    "end_to_end_throughput_imgs_per_sec_bs128": 56816.4,
+    "end_to_end_latency_ms_bs1": 0.486
+  },
+  "test_evaluation": null,
+  "checkpoint_drive_path": "/content/drive/MyDrive/CI_Checkpoints_M1/member_d_unified/m1_finetuned_enc_unified_best.pt"
+}

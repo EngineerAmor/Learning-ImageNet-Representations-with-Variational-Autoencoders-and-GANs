@@ -1,0 +1,5 @@
+run_id,model_family,starts_from_vae,init_l2_diff,post_l2_diff,trainable_params,total_params,best_step,val_top1_acc,val_macro_f1,test_top1_acc,test_macro_f1,train_time_sec,inf_e2e_ms_500imgs_bs128,inf_e2e_ms_bs1,inf_head_only_ms_500imgs
+m1_linear_probe_unified,linear_probe,True,0.0,0.0,1290,1216330,1800,0.4688,0.4552,PENDING_TEST,PENDING_TEST,15.1,8.549,0.6529,0.0345
+m1_mlp_probe_unified,mlp_probe,True,0.0,0.0,35594,1250634,2000,0.5518,0.5444,PENDING_TEST,PENDING_TEST,14.51,8.722,0.826,0.0992
+m1_finetuned_enc_unified,finetuned_encoder,True,0.0,31.961434,731594,731594,2500,0.6767,0.6747,PENDING_TEST,PENDING_TEST,33.17,8.8,0.486,N/A
+m1_supervised_base_unified,supervised_baseline,False,25.83807178,33.414901,731594,731594,2200,0.6743,0.6731,PENDING_TEST,PENDING_TEST,32.71,9.116,0.4794,N/A
