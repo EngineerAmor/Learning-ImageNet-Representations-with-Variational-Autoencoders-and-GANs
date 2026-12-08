@@ -54,3 +54,20 @@
   - **Fine-tuned encoder (`z128`)** or **MLP/Linear probe** on frozen `z128` latent means should outperform the **supervised baseline** (trained from random initialisation on only 10% of `TRAIN` labels), because unsupervised VAE representation learning helps reduce overfitting when labelled examples per class are scarce.
 2. **Variance across seeds:**
   - With only 10% of training labels, I expect higher run-to-run standard deviation (`std`) across the 3 seeds compared to full-label training, especially for the supervised baseline trained from scratch.
+
+
+## Study 5: Milestone 1, Latent Space Analysis (Member C)
+
+**Author: Nourhan Alaa (Member C, Latent Analysis)
+
+Date written (before running t-SNE/UMAP, traversals, interpolations): 2026-11-26 Predictions and Reasoning Flat-coated and curly-coated retriever will overlap the most in the latent space, because both are black dogs with a similar head shape. Dhole will sit close to the retrievers (brown dog-like body, similar poses and backgrounds). Terrapin and red-breasted merganser may partly overlap (water, mud and green backgrounds). Chain saw, water bottle and butternut squash will be more separated from the animal classes. Overall, classes will overlap a lot, because the VAE is trained only to reconstruct, so it groups images by colour, lighting and background, not by class. The most active latent dimensions will mostly encode global properties like brightness and background colour, not object identity.
+
+## Study 3: Milestone 1, Why classes are confused with merganser (Member C)
+**Author: Nourhan Alaa (Member C)
+**Date written: 2026-11-27, before running the merganser example/colour analysis.
+**Note: written AFTER seeing the kNN confusion matrix, so this is a hypothesis, not a blind prediction.
+**Prediction and reasoning:
+
+Images of chain saw, water bottle and crash helmet that kNN labels merganser will share a similar background (water, sky, blue/green tones) or similar overall colour with merganser images.
+Merganser's mean colour/brightness will be close to the average over all VAL images, which would explain why it sits in a dense central region of the latent space.
+If the colour statistics show no such link, the hypothesis is not supported.
