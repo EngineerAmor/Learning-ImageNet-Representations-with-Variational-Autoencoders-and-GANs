@@ -17,7 +17,7 @@
 4. **Expected winner under our VAL selection criterion:**
    - Selecting by lowest VAL negative ELBO (`beta = 1`) among non-collapsed models (`>= 16` active units), I expect **`default` (`z=64, beta=1.0, warm-up on`)** (or closely **`z128`**) to win.
 
-##Study 2: Milestone 1, Latent Space Analysis (Member C)
+## Study 2: Milestone 1, Latent Space Analysis (Member C)
 
 **Author: Nourhan Alaa (Member C, Latent Analysis)**
 
@@ -30,7 +30,7 @@ Chain saw, water bottle and butternut squash will be more separated from the ani
 Overall, classes will overlap a lot, because the VAE is trained only to reconstruct, so it groups images by colour, lighting and background, not by class.
 The most active latent dimensions will mostly encode global properties like brightness and background colour, not object identity.
 
-##Study 3: Milestone 1, Why classes are confused with merganser (Member C)
+## Study 3: Milestone 1, Why classes are confused with merganser (Member C)
 **Author: Nourhan Alaa (Member C)
 **Date written: 2026-11-27, before running the merganser example/colour analysis.
 **Note: written AFTER seeing the kNN confusion matrix, so this is a hypothesis, not a blind prediction.
