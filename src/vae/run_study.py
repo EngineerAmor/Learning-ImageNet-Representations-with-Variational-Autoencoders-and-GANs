@@ -124,14 +124,40 @@ def generate_tables_and_figures(results_dir: Path, run_order: list[str], min_act
             f"evaluated at β = 1 among runs with at least {min_active_units} active latent units.",
         ]
     )
+    # 2b. Read existing cloud_url from checkpoints.csv if already filled in, so selected_vae.json and checkpoints.csv always agree
+    ckpt_csv = results_dir / "checkpoints.csv"
+    ckpt_fields = ["model_id", "milestone", "member", "latent_dim", "checkpoint_file", "sha256", "cloud_url", "chosen"]
+    existing_rows: list[dict] = []
+    saved_urls: dict[str, str] = {}
+    default_cloud_url = "https://drive.google.com/drive/folders/1jIowvV_l4pK7qoiIGQnYb5iiPVcF7jYq?usp=sharing"
+    if ckpt_csv.is_file():
+        with ckpt_csv.open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                mid = row.get("model_id", "")
+                if mid.startswith("vae_"):
+                    url = row.get("cloud_url", "")
+                    if url and not url.startswith("<"):
+                        saved_urls[mid] = url
+                else:
+                    existing_rows.append(row)
+
+    chosen_file = Path(chosen.get("checkpoint_path", f"vae_{chosen_name}_final.pt")).name
+    chosen_model_id = f"vae_{chosen_name}"
+    chosen_url = saved_urls.get(chosen_model_id, default_cloud_url)
+
     (results_dir / "table_1_2.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     (results_dir / "selected_vae.json").write_text(
         json.dumps(
             {
+                "model_id": chosen_model_id,
                 "selected_run": chosen_name,
+                "milestone": "M1",
+                "member": chosen.get("member", "Bola"),
                 "criterion": f"Lowest VAL negative ELBO (beta=1) with active_units >= {min_active_units}",
-                "checkpoint_path": chosen.get("checkpoint_path", ""),
+                "checkpoint_file": chosen_file,
+                "checkpoint_path": f"results/checkpoints/{chosen_file}",
                 "checkpoint_sha256": chosen.get("checkpoint_sha256", ""),
+                "cloud_url": chosen_url,
                 "latent_dim": chosen["config"]["latent_dim"],
                 "val_metrics": chosen["final_metrics"],
             },
@@ -141,29 +167,24 @@ def generate_tables_and_figures(results_dir: Path, run_order: list[str], min_act
         encoding="utf-8",
     )
 
-    # 3. Update results/checkpoints.csv (preserving non-VAE rows if other teammates added classifiers)
-    ckpt_csv = results_dir / "checkpoints.csv"
-    ckpt_fields = ["model_id", "milestone", "member", "latent_dim", "checkpoint_file", "sha256", "cloud_url", "chosen"]
-    existing_rows: list[dict] = []
-    if ckpt_csv.is_file():
-        with ckpt_csv.open(encoding="utf-8") as fh:
-            existing_rows = [row for row in csv.DictReader(fh) if not row.get("model_id", "").startswith("vae_")]
-
+    # 3. Update results/checkpoints.csv (preserving non-VAE rows added by teammates)
     with ckpt_csv.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=ckpt_fields)
         writer.writeheader()
         for row in existing_rows:
             writer.writerow({k: row.get(k, "") for k in ckpt_fields})
         for r in records:
+            mid = f"vae_{r['name']}"
+            cfile = Path(r.get("checkpoint_path", f"vae_{r['name']}_final.pt")).name
             writer.writerow(
                 {
-                    "model_id": f"vae_{r['name']}",
+                    "model_id": mid,
                     "milestone": "M1",
-                    "member": r.get("member", "Member B"),
+                    "member": r.get("member", "Bola"),
                     "latent_dim": r["config"]["latent_dim"],
-                    "checkpoint_file": Path(r.get("checkpoint_path", "")).name,
+                    "checkpoint_file": cfile,
                     "sha256": r.get("checkpoint_sha256", ""),
-                    "cloud_url": "<PASTE_GOOGLE_DRIVE_SHARE_LINK>",
+                    "cloud_url": saved_urls.get(mid, default_cloud_url),
                     "chosen": "YES" if r["name"] == chosen_name else "NO",
                 }
             )

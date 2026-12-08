@@ -675,6 +675,7 @@
       "posterior_mean_var_max": 1.6474193334579468
     }
   ],
-  "checkpoint_path": "/content/drive/MyDrive/CI_Checkpoints_M1/vae_z128_final.pt",
-  "checkpoint_sha256": "3c1c652890a9df4735f563e79ff4ac0eb61c99df043d5fd25be6a0e0379e63d3"
+  "checkpoint_path": "results/checkpoints/vae_z128_final.pt",
+  "checkpoint_sha256": "3c1c652890a9df4735f563e79ff4ac0eb61c99df043d5fd25be6a0e0379e63d3",
+  "cloud_url": "https://drive.google.com/drive/folders/1jIowvV_l4pK7qoiIGQnYb5iiPVcF7jYq?usp=sharing"
 }
