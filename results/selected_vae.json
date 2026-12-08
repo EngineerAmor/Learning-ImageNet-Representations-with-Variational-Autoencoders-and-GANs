@@ -1,8 +1,13 @@
 {
+  "model_id": "vae_z128",
   "selected_run": "z128",
+  "milestone": "M1",
+  "member": "Bola",
   "criterion": "Lowest VAL negative ELBO (beta=1) with active_units >= 16",
-  "checkpoint_path": "/content/drive/MyDrive/CI_Checkpoints_M1/vae_z128_final.pt",
+  "checkpoint_file": "vae_z128_final.pt",
+  "checkpoint_path": "results/checkpoints/vae_z128_final.pt",
   "checkpoint_sha256": "3c1c652890a9df4735f563e79ff4ac0eb61c99df043d5fd25be6a0e0379e63d3",
+  "cloud_url": "https://drive.google.com/drive/folders/1jIowvV_l4pK7qoiIGQnYb5iiPVcF7jYq?usp=sharing",
   "latent_dim": 128,
   "val_metrics": {
     "val_recon": 190.9809345592152,
